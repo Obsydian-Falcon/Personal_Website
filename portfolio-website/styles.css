@@ -1,23 +1,36 @@
 html {
-	font-family: "Helvetica", "Times New Roman", sans-serif;
+	font-family: "Helvetica", "Arial", sans-serif;
+	line-height: 1.6;
 }
 
-/* Make the font 1.5x the size of the browser text and line spacing of 1.6 */
-h1 {
- font-size: 5rem;
+body {
+  padding: 1rem;
+	max-width: 65ch;
+	margin: auto; /* Set all four sides to auto. Only left and right split leftoever space */ 
 }
 
-h2  { 
-  font-size: 3rem;
-}
-
-h3 {
-	font-size: 2rem;
+section {
+  margin-bottom: 1rem;
 }
 
 p {
-  font-size: 1.5rem;
-	line-height: 1.6;
+  font-size: 1rem;
+}
+
+footer p {
+  font-size: 0.875rem;
+}
+
+/* How links and navbar should look on bigger screens */
+@media screen and (width >= 362px) {
+	nav ul {
+    display: flex;
+		flex-direction: row;
+		list-style: none; /* remove bullets from each list item */
+		gap: 1rem; /* Add 1 rem gap between list items */
+		justify-content: center;
+		padding-left: 0; /* Remove the default paddding left over from the list's bullets */
+	}
 }
 
 
