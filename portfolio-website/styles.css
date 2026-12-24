@@ -1,8 +1,23 @@
-p {
-	color: red;
+html {
+	font-family: "Helvetica", "Times New Roman", sans-serif;
 }
 
-p strong {
-	color: blue;
-  font-weight: bold;
+/* Make the font 1.5x the size of the browser text and line spacing of 1.6 */
+h1 {
+ font-size: 5rem;
 }
+
+h2  { 
+  font-size: 3rem;
+}
+
+h3 {
+	font-size: 2rem;
+}
+
+p {
+  font-size: 1.5rem;
+	line-height: 1.6;
+}
+
+
