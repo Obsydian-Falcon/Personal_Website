@@ -17,7 +17,19 @@ templates = Jinja2Templates(directory="templates") # Templates object that can b
 
 #======MAIN APPLICATION====
 @app.get("/", response_class=HTMLResponse)
-async def read_index(request: Request):
+async def get_index(request: Request):
     return templates.TemplateResponse(
         request=request, name="index.html"        
+    )
+
+@app.get("/contact", response_class=HTMLResponse)
+async def get_contact(request: Request):
+    return templates.TemplateResponse(
+        request=request, name="contact.html"
+    )
+
+@app.get("/portfolio", response_class=HTMLResponse)
+async def get_portfolio(request: Request):
+    return templates.TemplateResponse(
+        request=request, name="portfolio.html"
     )
