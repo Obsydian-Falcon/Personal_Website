@@ -9,6 +9,15 @@ body {
 	margin: auto; /* Set all four sides to auto. Only left and right split leftoever space */ 
 }
 
+nav ul {
+  display: flex;
+	flex-direction: row;
+	list-style: none; /* remove bullets from each list item */
+	gap: 1rem; /* Add 1 rem gap between list items */
+  justify-content: center;
+  padding-left: 0; /* Remove the default paddding left over from the list's bullets */
+}
+
 section {
   margin-bottom: 1rem;
 }
@@ -21,16 +30,5 @@ footer p {
   font-size: 0.875rem;
 }
 
-/* How links and navbar should look on bigger screens */
-@media screen and (width >= 362px) {
-	nav ul {
-    display: flex;
-		flex-direction: row;
-		list-style: none; /* remove bullets from each list item */
-		gap: 1rem; /* Add 1 rem gap between list items */
-		justify-content: center;
-		padding-left: 0; /* Remove the default paddding left over from the list's bullets */
-	}
-}
 
 
