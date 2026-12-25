@@ -33,3 +33,17 @@ async def get_portfolio(request: Request):
     return templates.TemplateResponse(
         request=request, name="portfolio.html"
     )
+
+#======LISTS AND DICTIONARIES=====
+projects = [
+    {
+      "title": "Tank Wars", 
+      "summary":"A game like Wii Play's Tanks!", 
+      "tags": ["C#", "Visual Studio"],
+    },
+    {
+      "title": "Population Simulator", 
+      "summary":"A simple project to mimic fox and rabbit populations", 
+      "tags": ["c++", "gcc"],
+    },
+]
