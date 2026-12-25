@@ -1,68 +1,21 @@
-<!doctype html>
-<html lang="en-US">
-	<head>
-		<meta charset="utf-8" />
-		<!-- This is how we ask what device we're being rendered on -->
-		<meta name="viewport" content="width=device-width"/>
-		<title>Walker Dauphin II</title>
-		<link href="{{ url_for('static', path='styles.css') }}" rel="stylesheet" />
-	</head>
+{% extends "base.html" %}
+{% block title %}About Me{% endblock %} 
+{% block main %}
+<h2>About Me</h2>
+ <div>
+	 <p>Hello There!</p>
 
-	<body>
-		<!-- Main header used across all the pages of the website -->
-		<header>
-		  <h1>Walker Dauphin II</h1>
-		</header>
-		
-		<!-- Navigation bar -->
-		<nav>
-			<ul>
-				<li><a href="{{ url_for('get_index').path }}">About Me</a></li>
-				<li><a href="{{ url_for('get_portfolio').path }}">Portfolio</a></li>
-				<li><a href="{{ url_for('get_contact').path }}">Contact</a></li>
-			</ul>
-		</nav>
+	 <p>
+		 My name is Walker Dauphin II and this is my website! Thank you for taking the time to visit and take a look around. If you're wondering who I am, I'm a recent graduate of the University of Utah with a Bachelor's Degree in Software Development. I have worked in IT for the past three and a half years at a company called NextGrad and enjoyed much of my time there. These days, I am taking time to sharpen my coding skills and further my understanding of some of my interests, like Linux administration. 
+	 </p>
 
-		<!-- Page's main content -->
-		<main>
-			<div>
-				<h2>About Me</h2>
+	 <p>
+	   When I'm not working on my homelab or trying to understand Linux better, I can be found hiking or walking around just to see the sights. Of the two, I prefer hiking but sadly, can't do it year round. In the winter, I spend a lot of time learning knots and braids to keep my hands busy as I listen to a ton of audiobooks. Besides hiking and knots, I also have an interest in local AI development and I'm trying to get my head wrapped around that world right now
+	 </p>
 
-				<!-- Main info about myself -->
-				<p>
-				  Hi, I'm Walker Dauphin II. I work in IT, where I keep computers and servers running across Red Hat Enterprise Linux, macOS and Windows. I like the problem-solving side of the job: figuring out why something broke, fixing it, and making sure it doesn't break the same way twice.
-				</p>
+	 <p>
+	   If you'd like to get in contact with me, please click the "Contact" link above and you'll have all the information you'll need. Again, thank you for visiting and have a good day!
+	 </p>
 
-				<p>
-				  I studied computer science and software development, and these days I'm sharpening my programming skills by building things myself. This site is one of them. I wrote it by hand in HTML, CSS and Python, without frameworks or shortcuts, so it loads fast on any screen.
-				</p>
-
-				<p>
-					Right now I'm looking for [the kind of role you want] where I can [what you want to do in it].	
-				</p>
-
-				<!-- Me outside of school and work -->
-				<section>
-					<h3>Hobbies and Interests</h3>
-
-					<p>
-					  When I'm not at a keyboard, you'll find me [hobby one] or [hobby two]. I'm also [something that makes you you].	
-					</p>
-				</section>
-				
-				<!-- How to get ahold of me -->
-				<section>
-					<h3>How to reach me</h3>
-
-					<p>
-						The best way to reach me is by email via the contact page. I usually reply within a day or two.
-					</p>
-				</section>
-		  </div>
-		</main>
-
-		<footer>
-			<p>Copyright 2026 by Walker. All rights reserved</p>
-		</footer>
-	</body>
-</html>
+	</div>
+{% endblock %}

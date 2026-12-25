@@ -1,50 +1,10 @@
-<!doctype html>
-<html lang="en-US">
-	<head>
-		<meta charset="utf-8" />
-		<!-- This is how we ask what device we're being rendered on -->
-		<meta name="viewport" content="width=device-width"/>
-		<title>Portfolio - Walker Dauphin II </title>
-		<link href="{{ url_for('static', path='styles.css') }}" rel="stylesheet" />
-	</head>
-
-	<body>
-		<!-- Main header used across all the pages of the website -->
-		<header>
-		  <h1>Walker Dauphin II</h1>
-		</header>
-		
-		<!-- Navigation bar -->
-		<nav>
-			<ul>
-				<li><a href="{{ url_for('get_index').path }}">About Me</a></li>
-				<li><a href="{{ url_for('get_portfolio').path }}">Portfolio</a></li>
-				<li><a href="{{ url_for('get_contact').path }}">Contact</a></li>
-			</ul>
-		</nav>
-
-		<!-- Main content -->
-		<main>
-			<h2>Portfolio Pieces</h2>
-			<div>
-				<p>
-					Here you'll find a collection of the work I've done in college as well as work I've done independently outside of school.
-				</p>
-
-				<ul>
-					<li>Tank Wars</li>
-					<li>Spreadsheet</li>
-					<li>Databases</li>
-					<li>Personal Website</li>
-					<li>Homelab</li>
-				</ul>
-			</div>
-		</main>
-
-		<!-- Footer --> 
-		<footer>
-			<p>Copyright 2026 by Walker. All rights reserved</p>
-		</footer>
-	</body>
-
-</html>
+{% extends "base.html" %}
+{% block title %}Portfolio{% endblock %} 
+{% block main %}
+<h2>Portfolio</h2>
+  <div>
+		<p>
+			Here you will find a collection of the work I have done in collge as well as in the working world. Additionally, you will find work that I have done outside of school and work just on my own.
+		</p>
+	</div>
+{% endblock %}
