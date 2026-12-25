@@ -4,7 +4,7 @@
 		<meta charset="utf-8" />
 		<!-- This is how we ask what device we're being rendered on -->
 		<meta name="viewport" content="width=device-width"/>
-		<title>Portfolio</title>
+		<title>Portfolio - Walker Dauphin II </title>
 		<link href="{{ url_for('static', path='styles.css') }}" rel="stylesheet" />
 	</head>
 
@@ -17,9 +17,9 @@
 		<!-- Navigation bar -->
 		<nav>
 			<ul>
-				<li><a href="#">About Me</a></li>
-				<li><a href="#">Portfolio</a></li>
-				<li><a href="#">Contact</a></li>
+				<li><a href="{{ url_for('get_index').path }}">About Me</a></li>
+				<li><a href="{{ url_for('get_portfolio').path }}">Portfolio</a></li>
+				<li><a href="{{ url_for('get_contact').path }}">Contact</a></li>
 			</ul>
 		</nav>
 
