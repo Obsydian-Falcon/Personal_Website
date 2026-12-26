@@ -15,6 +15,25 @@ app.mount("/static", StaticFiles(directory="static"), name="static")
 #=====TEMPLATING======
 templates = Jinja2Templates(directory="templates") # Templates object that can be reused later.
 
+#======LISTS AND DICTIONARIES=====
+projects = [
+    {
+      "title": "Tank Wars", 
+      "summary":"A game like Wii Play's Tanks!", 
+      "tags": ["C#", "Visual Studio"],
+    },
+    {
+      "title": "Population Simulator", 
+      "summary":"A simple project to mimic fox and rabbit populations", 
+      "tags": ["C++", "gcc"],
+    },
+    {
+      "title": "ShowSpotter", 
+      "summary":"A website to show local shows", 
+      "tags": ["C++", "gcc"],
+    },
+]
+
 #======MAIN APPLICATION====
 @app.get("/", response_class=HTMLResponse)
 async def get_index(request: Request):
@@ -31,19 +50,6 @@ async def get_contact(request: Request):
 @app.get("/portfolio", response_class=HTMLResponse)
 async def get_portfolio(request: Request):
     return templates.TemplateResponse(
-        request=request, name="portfolio.html"
+        request=request, name="portfolio.html", context={"projects":projects}
     )
 
-#======LISTS AND DICTIONARIES=====
-projects = [
-    {
-      "title": "Tank Wars", 
-      "summary":"A game like Wii Play's Tanks!", 
-      "tags": ["C#", "Visual Studio"],
-    },
-    {
-      "title": "Population Simulator", 
-      "summary":"A simple project to mimic fox and rabbit populations", 
-      "tags": ["c++", "gcc"],
-    },
-]

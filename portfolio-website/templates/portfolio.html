@@ -4,7 +4,17 @@
 <h2>Portfolio</h2>
   <div>
 		<p>
-			Here you will find a collection of the work I have done in collge as well as in the working world. Additionally, you will find work that I have done outside of school and work just on my own.
+			Here you will find a collection of the work I have done in college as well as in the working world. Additionally, you will find work that I have done outside of school and work just on my own.
 		</p>
+	</div>
+
+	{# Here, we have the projects looped through and displayed #}
+	<div>
+	{% for project in projects %}
+	  <article>
+		  <h3>{{ project.title }}</h3>
+			<p>{{ project.summary }}</p>
+		</article>
+	{% endfor %}
 	</div>
 {% endblock %}
