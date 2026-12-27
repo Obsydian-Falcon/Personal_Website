@@ -1,5 +1,13 @@
+@font-face {
+  font-family: 'Fira Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./fonts/fira-mono-latin-400-normal.woff2) format("woff2");
+}
+
 html {
-	font-family: "Helvetica", "Arial", sans-serif;
+	font-family: "Fira Mono", "Consolas", "ui-monospace", "Liberation Mono", monospace;
 	line-height: 1.6;
 }
 
