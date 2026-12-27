@@ -1,3 +1,11 @@
+:root {
+  --bg-color: #2F4547;
+	--text-color: #C1C1C1;
+	--highlight-color: #FF4F00;
+	--link-normal: #C9AFC0;
+	--link-clicked: #FF8FAB;
+}
+
 @font-face {
   font-family: 'Fira Mono';
   font-style: normal;
@@ -7,8 +15,10 @@
 }
 
 html {
-	font-family: "Fira Mono", "Consolas", "ui-monospace", "Liberation Mono", monospace;
+	font-family: "Fira Mono", "Consolas", ui-monospace, "Liberation Mono", monospace;
 	line-height: 1.6;
+	background: var(--bg-color);
+	color: var(--text-color);
 }
 
 body {
@@ -27,11 +37,29 @@ nav ul {
 }
 
 h2 { 
-  text-align: center;
+  text-align: left;
+	color: var(--highlight-color);
 }
 
 p {
   font-size: 1rem;
+}
+
+a { 
+  color: var(--link-normal);
+}
+
+a:visited {
+  color: var(--link-clicked);
+}
+
+a:hover {
+  color: var(--highlight-color);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--link-normal);
+	outline-offset: 2px;
 }
 
 footer p {
@@ -51,4 +79,28 @@ img {
 	display: block;
   width: 20rem; /* Desktop size */
 	margin: auto; /* Send it to the center */ 
+}
+
+
+.typed-8 {
+  --count: 8;
+}
+
+.typed-9 {
+  --count: 9;
+}
+
+.typed-15 {
+  --count: 15;
+}
+
+@keyframes typing {
+	0% { width: 0ch }
+	100% { width: calc(var(--count) * 1ch) }
+}
+
+.typed {
+	overflow: hidden; /* Characters outside the growing box don't appear */
+	white-space: nowrap; /* Text stays on one line while box is narrow */
+	animation: typing 1.25s steps(var(--count)) forwards; /* Get the typing keyframe, play for 1.5s total, split that 1.5s into 9 frames, stay on the last pose when finished */ 
 }
