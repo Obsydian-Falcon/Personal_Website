@@ -2,6 +2,15 @@
 {% block title %}About Me{% endblock %} 
 {% block main %}
 <h2>About Me</h2>
+
+{# Add a picture of myself #}
+<img class="walker-picture" 
+  src="{{ url_for('static', path='images/walker_hike_cropped.jpg').path }}" 
+	alt="Walker Dauphin standing beside a lake with trees and a mountain in the background" 
+	width="640" 
+	height="640"
+	/>
+
 <p>Hello There!</p>
 
 <p>

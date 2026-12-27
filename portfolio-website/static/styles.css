@@ -15,11 +15,11 @@ nav ul {
 	list-style: none; /* remove bullets from each list item */
 	gap: 1rem; /* Add 1 rem gap between list items */
   justify-content: center;
-  padding-left: 0; /* Remove the default paddding left over from the list's bullets */
+  padding-left: 0; /* Remove the default padding left over from the list's bullets */
 }
 
-section {
-  margin-bottom: 1rem;
+h2 { 
+  text-align: center;
 }
 
 p {
@@ -34,4 +34,13 @@ footer p {
 	font-weight: bold;
 }
 
+img {
+  max-width: 100%; /* Never be larger than its container */
+	height: auto; /* If width is changed, change the height accordingly */
+}
 
+.walker-picture {
+	display: block;
+  width: 20rem; /* Desktop size */
+	margin: auto; /* Send it to the center */ 
+}
