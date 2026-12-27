@@ -1,4 +1,4 @@
-from fastapi import FastAPI, Request # Information about the incoming visit. 
+from fastapi import FastAPI, Request, HTTPException # Information about the incoming visit. 
 from fastapi.responses import HTMLResponse 
 from fastapi.staticfiles import StaticFiles # Import staticfiles module
 from fastapi.templating import Jinja2Templates # Import jinja2
@@ -21,16 +21,19 @@ projects = [
       "title": "Tank Wars", 
       "summary":"A game like Wii Play's Tanks!", 
       "tags": ["C#", "Visual Studio"],
+      "slug": "tank-wars",
     },
     {
       "title": "Population Simulator", 
       "summary":"A simple project to mimic fox and rabbit populations", 
       "tags": ["C++", "gcc"],
+      "slug": "population-simulator",
     },
     {
       "title": "ShowSpotter", 
-      "summary":"A website to show local shows", 
-      "tags": ["C++", "gcc"],
+      "summary":"A website to show local shows happening in your area", 
+      "tags": ["JavaScript", "React", "CSS", "AWS"],
+      "slug": "showspotter",
     },
 ]
 
@@ -53,3 +56,12 @@ async def get_portfolio(request: Request):
         request=request, name="portfolio.html", context={"projects":projects}
     )
 
+# Making a template for projects. Each project will follow this template
+@app.get("/portfolio/{project_slug}", response_class=HTMLResponse)
+async def get_project(request: Request, project_slug: str):
+    for project in projects:
+        if project_slug == project["slug"]:
+            return templates.TemplateResponse(
+                request=request, name="project.html", context={"project":project}
+            )
+    raise HTTPException(status_code=404, detail="Page not found")

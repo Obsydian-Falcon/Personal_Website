@@ -2,19 +2,18 @@
 {% block title %}Portfolio{% endblock %} 
 {% block main %}
 <h2>Portfolio</h2>
-  <div>
-		<p>
-			Here you will find a collection of the work I have done in college as well as in the working world. Additionally, you will find work that I have done outside of school and work just on my own.
-		</p>
-	</div>
+<p>
+	Here you will find a collection of the work I have done in college as well as in the working world. Additionally, you will find work that I have done outside of school and work just on my own.
+</p>
 
-	{# Here, we have the projects looped through and displayed #}
-	<div>
-	{% for project in projects %}
-	  <article>
-		  <h3>{{ project.title }}</h3>
-			<p>{{ project.summary }}</p>
-		</article>
-	{% endfor %}
-	</div>
+{# Here, we have the projects looped through and displayed #}
+{% for project in projects %}
+<article>
+  <h3>{{ project.title }}</h3>
+	<p>{{ project.summary }}</p>
+	<p>
+	  Technologies used: <span class="project-tags">{{ project.tags | join(', ') }}</span>
+	</p>
+</article>
+{% endfor %}
 {% endblock %}
