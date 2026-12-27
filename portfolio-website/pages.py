@@ -1,5 +1,5 @@
 from fastapi import Request, HTTPException, APIRouter # Information about the incoming visit. 
-from fastapi.responses import HTMLResponse 
+from fastapi.responses import HTMLResponse, FileResponse
 from fastapi.templating import Jinja2Templates # Import jinja2
 from projects import projects
 
@@ -36,3 +36,9 @@ async def get_project(request: Request, project_slug: str):
                 request=request, name="project.html", context={"project":project}
             )
     raise HTTPException(status_code=404, detail="Page not found")
+
+# Get robots.txt
+@router.get("/robots.txt", response_class=FileResponse)
+async def get_robots():
+    return FileResponse("./static/robots.txt")
+
