@@ -1,0 +1,19 @@
+# Search engines (Google, Bing, DuckDuckGo, Kagi, etc.) and AI search
+# crawlers have no group of their own, so they follow this one: allow all.
+User-agent: *
+Disallow:
+
+# AI training opt-out: the shared token Bing honors from Feb 1, 2027,
+# and Google plans to support in 2027.
+User-agent: __usage_ai-training
+Disallow: /
+
+# Named AI training crawlers, as a fallback until the token is widely supported.
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: CCBot
+User-agent: Applebot-Extended
+User-agent: Meta-ExternalAgent
+User-agent: Bytespider
+Disallow: /
