@@ -1,5 +1,11 @@
 {% extends "base.html" %}
 {% block title %}{{ project.title }}{% endblock %} 
 {% block main %}
+<h2>{{ project.title }}</h2>
 
+{% for paragraph in project.description %}
+  <p>{{ paragraph }}</p>
+{% endfor %}
+
+<p>Technologies used: <span class=project-tags>{{ project.tags|join(', ') }}</span></p>
 {% endblock %}

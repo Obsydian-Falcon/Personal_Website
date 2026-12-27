@@ -9,8 +9,14 @@
 {# Here, we have the projects looped through and displayed #}
 {% for project in projects %}
 <article>
-  <h3>{{ project.title }}</h3>
+	<h3>
+		<a href="{{ url_for("get_project", project_slug=project.slug).path }}">
+			{{ project.title }}
+		</a>
+	</h3>
+	
 	<p>{{ project.summary }}</p>
+
 	<p>
 	  Technologies used: <span class="project-tags">{{ project.tags | join(', ') }}</span>
 	</p>
