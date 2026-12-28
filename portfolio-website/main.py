@@ -1,4 +1,6 @@
-from fastapi import FastAPI, Depends
+import time
+
+from fastapi import FastAPI, Depends, Request
 from fastapi.staticfiles import StaticFiles  # Import staticfiles module
 
 from pages import router
@@ -12,6 +14,16 @@ app = FastAPI(
 )
 
 app.include_router(router)
+
+# This matters for me since I want to add security headers to response for best practices.
+@app.middleware("http")
+async def add_security_headers(request: Request, call_next):
+    response = await call_next(request)
+    response.headers["X-Content-Type-Options"] = "nosniff" # Don't let the browser interpret what MIME type a file is, it must be explicit, avoids XSS
+    response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin" # Send origin, path, and query string when performing a same-origin request. Don't send the Referer header to less secure destinations (HTTPS -> HTTP)
+    response.headers["Permissions-Policy"] = "geolocation=(), camera=(), microphone=()" # Don't allow location, webcam, or microphone access for my site. 
+    return response
+
 
 
 #=====STATIC FILES======
