@@ -3,13 +3,14 @@
 from typing import Annotated
 
 # Third-party
-from fastapi import APIRouter, Form, HTTPException, Query, Request
+from fastapi import APIRouter, Form, HTTPException, Request
 from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 from pydantic import EmailStr, StringConstraints
 
 # Local
 from projects import projects
+from database import Message, SessionDep
 
 
 # ===== SETUP =====
@@ -89,11 +90,18 @@ async def handle_contact(
         Form(),
         StringConstraints(strip_whitespace=True, min_length=1, max_length=2500),
     ],
+    session: SessionDep,
     user_website: Annotated[str, Form()] = "",  # Honeypot: humans leave it empty
 ):
     # A bot filled in the honeypot: give it the normal redirect, do nothing else
     if user_website:
         print("Caught a bot")
         return RedirectResponse(request.url_for("get_thank_you"), status_code=303)
-
+    
+    # Build a message object with the information given and save it to the db
+    new_message = Message(name=user_name, email=str(user_email), message=user_message)
+    session.add(new_message)
+    session.commit()
+    
+    # Redirect to the thank you page
     return RedirectResponse(request.url_for("get_thank_you"), status_code=303)
