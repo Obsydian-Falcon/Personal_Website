@@ -5,7 +5,7 @@
 
 {# Make a form to contact me, make sure it follows security best practices #} 
 <div class="contact-form">
-  <form  action="/contact-handler" method="POST">
+	<form  action="{{ url_for('handle_contact').path }}" method="POST">
   	{# Take in the name of the person #}
     <p>
   		<label for="name">Name:</label>

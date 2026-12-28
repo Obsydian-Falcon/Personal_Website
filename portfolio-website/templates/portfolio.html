@@ -10,7 +10,7 @@
 {% for project in projects %}
 <article>
 	<h3>
-		<a href="{{ url_for("get_project", project_slug=project.slug).path }}">
+		<a href="{{ url_for('get_project', project_slug=project.slug).path }}">
 			{{ project.title }}
 		</a>
 	</h3>

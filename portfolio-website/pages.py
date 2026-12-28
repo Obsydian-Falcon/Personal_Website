@@ -1,7 +1,8 @@
-from fastapi import Request, HTTPException, APIRouter # Information about the incoming visit. 
-from fastapi.responses import HTMLResponse, FileResponse
+from fastapi import Request, HTTPException, APIRouter, Form # Information about the incoming visit. 
+from fastapi.responses import HTMLResponse, FileResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates # Import jinja2
 from projects import projects
+from typing import Annotated
 
 router = APIRouter()
 
@@ -42,3 +43,17 @@ async def get_project(request: Request, project_slug: str):
 async def get_robots():
     return FileResponse("./static/robots.txt")
 
+# Thank you page to redirect people who submitted a message to
+@router.get("/thank-you", response_class=HTMLResponse)
+async def get_thank_you(request: Request):
+    return templates.TemplateResponse(
+        request=request, name="thank_you.html"
+    )
+
+# Get contact form information
+@router.post("/contact-handler")
+async def handle_contact(request: Request, user_name: Annotated[str, Form()], user_email: Annotated[str, Form()], user_message: Annotated[str, Form()]):
+    print(user_name)
+    print(user_email)
+    print(user_message)
+    return RedirectResponse(request.url_for('get_thank_you'), status_code=303)
