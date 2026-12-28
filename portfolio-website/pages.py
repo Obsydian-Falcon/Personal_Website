@@ -57,9 +57,15 @@ async def handle_contact(
         request: Request, 
         user_name: Annotated[str, Form(), StringConstraints(strip_whitespace=True, min_length=1, max_length=100)], 
         user_email: Annotated[EmailStr, Form(max_length=100)], 
-        user_message: Annotated[str, Form(), StringConstraints(strip_whitespace=True, min_length=1, max_length=2500)]
+        user_message: Annotated[str, Form(), StringConstraints(strip_whitespace=True, min_length=1, max_length=2500)],
+        user_website: Annotated[str, Form()] = ""
         ):
+    # A bot is caught
+    if user_website:
+        print("Caught a bot")
+        return RedirectResponse(request.url_for('get_thank_you'), status_code=303)
     return RedirectResponse(request.url_for('get_thank_you'), status_code=303)
+
 
 
 
