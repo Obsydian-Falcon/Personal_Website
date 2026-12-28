@@ -1,8 +1,9 @@
-from fastapi import Request, HTTPException, APIRouter, Form # Information about the incoming visit. 
+from fastapi import Request, HTTPException, APIRouter, Form, Query # Information about the incoming visit. 
 from fastapi.responses import HTMLResponse, FileResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates # Import jinja2
 from projects import projects
 from typing import Annotated
+from pydantic import StringConstraints, EmailStr
 
 router = APIRouter()
 
@@ -52,8 +53,13 @@ async def get_thank_you(request: Request):
 
 # Get contact form information
 @router.post("/contact-handler")
-async def handle_contact(request: Request, user_name: Annotated[str, Form()], user_email: Annotated[str, Form()], user_message: Annotated[str, Form()]):
-    print(user_name)
-    print(user_email)
-    print(user_message)
+async def handle_contact(
+        request: Request, 
+        user_name: Annotated[str, Form(), StringConstraints(strip_whitespace=True, min_length=1, max_length=100)], 
+        user_email: Annotated[EmailStr, Form(max_length=100)], 
+        user_message: Annotated[str, Form(), StringConstraints(strip_whitespace=True, min_length=1, max_length=2500)]
+        ):
     return RedirectResponse(request.url_for('get_thank_you'), status_code=303)
+
+
+
