@@ -2,6 +2,30 @@
 {% block title %}Contact{% endblock %} 
 {% block main %}
 <h2 class="typed typed-17">How To Reach Me</h2>
-<p>Here's information on how to contact me!</p>
-<p>My <a href="mailto:placeholder@proton.me">email</a></p>
+
+{# Make a form to contact me, make sure it follows security best practices #} 
+<form class="contact-form" action="/contact-handler" method="POST">
+	{# Take in the name of the person #}
+  <p>
+		<label for="name">Name:</label>
+		<input type="text" id="name" name="user_name" />
+	</p>
+
+	{# Take in the email of the person #}
+  <p>
+		<label for="mail">Email:</label>
+		<input type="email" id="mail" name="user_email" />
+	</p>
+
+	{# Take in the message of the person #}
+  <p>
+		<label for="msg">Message:</label>
+		<textarea id="msg" name="user_message"></textarea>
+	</p>
+
+	{# Submission button #}
+	<p class="submit-button">
+		<button type="submit">Send Message</button>
+	</p>
+</form>
 {% endblock %}
