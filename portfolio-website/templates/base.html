@@ -4,6 +4,10 @@
 		<meta charset="utf-8" />
 		<!-- This is how we ask what device we're being rendered on -->
 		<meta name="viewport" content="width=device-width"/>
+		<meta
+		  name="description"
+			content="{% block description %}Walker Dauphin II, an IT professional and software developer specializing in Linux. See my projects, from multiplayer games to web apps, and get in touch.{% endblock %}"
+		/>
 		<title>{% block title %}{% endblock %} - Walker Dauphin II</title>
 		<link href="{{ url_for('static', path='styles.css') }}" rel="stylesheet" />
 	</head>
