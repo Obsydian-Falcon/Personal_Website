@@ -1,8 +1,10 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Depends
 from fastapi.staticfiles import StaticFiles # Import staticfiles module
-from pages import router
 
-app = FastAPI()
+from pages import router
+from database import create_db_and_tables
+
+app = FastAPI(dependencies=[Depends(create_db_and_tables, scope="lifespan")])
 
 app.include_router(router)
 
