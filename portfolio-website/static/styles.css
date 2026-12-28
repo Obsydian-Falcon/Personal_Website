@@ -208,3 +208,8 @@ img {
 		margin-left: 0.5em;
 	}
 }
+
+.honeypot {
+  position: absolute;
+	left: -9999px;
+}

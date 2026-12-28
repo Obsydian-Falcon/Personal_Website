@@ -28,6 +28,12 @@
   	<p class="submit-button">
   		<button type="submit">Send Message</button>
   	</p>
+
+		{# Honeypot field #}
+		<p class="honeypot" aria-hidden="true">
+			<label for="website">Leave this field empty</label>
+			<input type="text" id="website" name="user_website" autocomplete="off" tabindex="-1"/>
+		</p>
   </form>
 </div>
 {% endblock %}
