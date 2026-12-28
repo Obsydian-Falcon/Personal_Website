@@ -95,7 +95,6 @@ async def handle_contact(
 ):
     # A bot filled in the honeypot: give it the normal redirect, do nothing else
     if user_website:
-        print("Caught a bot")
         return RedirectResponse(request.url_for("get_thank_you"), status_code=303)
     
     # Build a message object with the information given and save it to the db

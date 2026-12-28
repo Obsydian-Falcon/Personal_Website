@@ -3,8 +3,11 @@ from fastapi.staticfiles import StaticFiles # Import staticfiles module
 
 from pages import router
 from database import create_db_and_tables
+from config import settings
 
-app = FastAPI(dependencies=[Depends(create_db_and_tables, scope="lifespan")])
+app = FastAPI(
+        dependencies=[Depends(create_db_and_tables, scope="lifespan")], 
+        openapi_url=settings.openapi_url)
 
 app.include_router(router)
 
