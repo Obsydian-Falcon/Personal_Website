@@ -27,7 +27,7 @@ async def add_security_headers(request: Request, call_next):
     # If the docs or redocs aren't in the path, enforce.
     # Otherwise, let docs load for debugging and whatnot
     if not path.startswith(("/docs", "/redoc")):
-        response.headers["Content-Security-Policy-Report-Only"] = (
+        response.headers["Content-Security-Policy"] = (
             "default-src 'self'; "
             "style-src 'self'; "
             "font-src 'self'; "
