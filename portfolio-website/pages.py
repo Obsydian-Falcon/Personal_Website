@@ -64,6 +64,11 @@ async def get_thank_you(request: Request):
         request=request, name="thank_you.html"
     )
 
+@router.get("/sitemap.xml")
+async def get_sitemap(request: Request):
+    return templates.TemplateResponse(
+        request=request, name="sitemap.xml", context={"projects": projects}, media_type="text/xml" 
+    )
 
 # ===== FILES =====
 
