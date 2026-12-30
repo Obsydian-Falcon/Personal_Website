@@ -111,7 +111,6 @@ img {
 @keyframes blink {
   50% { border-color: transparent; }
 }
-
 .typed {
 	overflow: hidden; /* Characters outside the growing box don't appear */
 	white-space: nowrap; /* Text stays on one line while box is narrow */
@@ -226,4 +225,60 @@ img {
 .resume-name,
 .contact-info {
   text-align: center;
+}
+
+.copyright-text {
+  text-align: center;
+}
+
+.print-only {
+  display: none;
+} 
+
+@media print {
+  /* Paper size and margins */
+	@page {
+		size: letter;
+	  margin: 0.5in;
+	}
+
+	/* Hide everything except the resume itself */
+	header,
+	nav, 
+	footer {
+    display: none;
+	}
+
+	a,
+	a:visited {
+    color: black;
+		text-decoration: none;
+	}
+
+	/* Hide screen-only contact information, which is a link */
+	.screen-only {
+    display: none;
+	}
+
+  .print-only {
+    display: inline;
+	}
+	
+	.typed,
+	.typed-8 {
+    display: none;
+	}
+
+	html {
+    background: white;
+		color: black;
+		font-size: 11pt;
+		font-family: sans-serif;
+		line-height: 1.3;
+	}
+
+	body {
+    max-width: none;
+		padding: 0;
+	}
 }
