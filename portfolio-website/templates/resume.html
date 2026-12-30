@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}Resume{% endblock %} 
+{% block main %}
+<h2 class="typed typed-8">Resume</h2>
+
+<article class="resume">
+	<h3 class="resume-name">Walker Dauphin II</h3>
+
+	<section class="contact-info">
+		<p>Linux Systems Administrator &#8251; RHCSA</p>
+		<p>
+			<a href="{{ url_for('get_contact').path }}">Contact Me</a>  
+			&#8251;
+			<a href="https://www.linkedin.com/in/walker-dauphin-ii">linkedin.com/in/walker-dauphin-ii</a>
+		</p>
+	</section>
+
+	<section>
+	  <h3>Summary</h3>
+		<p>
+      RHCSA-certified Linux administrator with 3.5 years managing a fleet of about 300 machines at
+      schools in 30 states. Led the fleet's full migration from Windows to Linux and hardened the company's
+      custom Linux-based OS with least-privilege account design. B.S. in Software Development; automates
+      routine work with Bash and Python.
+		</p>
+	</section>
+
+	<section>
+    <h3>Education and Certifications</h3>
+		<ul>
+			<li><span class="bold-text">Red Hat Certified System Administrator (RHCSA): </span> Red Hat 2026 (260-154-828)</li>
+			<li><span class="bold-text">B.S. in Software Development: </span> University of Utah, Dec 2025</li>
+		</ul>
+	</section>
+
+	<section>
+		<h3>Technical Skills</h3>
+		<ul>
+				<li><span class="bold-text">Linux: </span>RHEL, SELinux, LVM, systemd, system and access management, privilege restriction, patching, OS hardening</li>
+				<li><span class="bold-text">Scripting and Bash: </span>Bash, Python, Git, Docker</li>
+				<li><span class="bold-text">Networking: </span>DNS, TCP/IP, connectivity and Wi-Fi troubleshooting</li>
+				<li><span class="bold-text">Also: </span>Windows, MacOS, ticketing (Asana), technical documentation</li>
+		</ul>
+	</section>
+
+	<section>
+		<h3>Experience</h3>
+		<p><span class="bold-text">IT Manager, NextGrad</span> &#8251; Salt Lake City, UT &#8251; Mar 2023 - Sep 2026</p>
+		<ul>
+			<li>
+        <p>
+				  Over 4 months, Led the migration of about 300 machines at schools in 30 states from Windows
+          to Linux, and rebuilt support processes and documentation around the new platform.
+				</p>
+			</li>
+			<li>
+        <p>
+				  Hardened the company's custom Linux-based OS by separating admin and user accounts and
+          limiting the local user account to three approved commands (Wi-Fi connection, restart, power
+          off), so school IT staff could handle routine issues without admin access.
+				</p>
+			</li>
+			<li>
+        <p>
+				  Administered the 300-machine fleet: configuration, software deployment, patching and
+          maintenance.
+				</p>
+			</li>
+			<li>
+        <p>
+				  Traced system issues to root cause and resolved access and connectivity problems with school
+          IT staff nationwide.
+				</p>
+			</li>
+			<li>
+        <p>
+				  Wrote procedures teammates used on their own; handled support tickets in Asana and set up
+					staff MacBooks and accounts.
+				</p>
+			</li>
+		</ul>
+	</section>
+
+	<section>
+		<h3>Projects</h3>
+		<ul>
+			<li><span class="bold-text">Home Lab: </span>Self-host AdGuard Home (network-wide DNS filtering) and AudiobookShelf.</li>
+			<li><span class="bold-text">Fuzz Testing: </span>With a partner, set up AFL++ coverage-guided fuzzing of 7-Zip and worked through harness design for a real-world archive parser.</li>
+			<li><span class="bold-text">CTF Competitor: </span>University of Utah Cybersecurity Club.</li>
+		</ul>
+	</section>
+</article>
+{% endblock %}

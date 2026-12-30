@@ -71,6 +71,7 @@ footer p {
   font-size: 0.875rem;
 }
 
+
 .project-tags {
 	font-weight: bold;
 }
@@ -86,6 +87,9 @@ img {
 	margin: auto; /* Send it to the center */ 
 }
 
+.typed-8 {
+  --count: 8;
+}
 
 .typed-10 {
   --count: 10;
@@ -112,7 +116,8 @@ img {
 	overflow: hidden; /* Characters outside the growing box don't appear */
 	white-space: nowrap; /* Text stays on one line while box is narrow */
 	border-right: 1rem solid var(--highlight-color);
-	animation: typing 1.5s steps(var(--count)) forwards, blink 1.25s step-end infinite; /* Get the typing keyframe, play for 1.5s total, split that 1.5s into 9 frames, stay on the last pose when finished */ 
+	width: calc(var(--count) * 1ch);
+	animation: typing 1.5s steps(var(--count)), blink 1.25s step-end infinite; /* Get the typing keyframe, play for 1.5s total, split that 1.5s into 9 frames, stay on the last pose when finished */ 
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -212,4 +217,13 @@ img {
 .honeypot {
   position: absolute;
 	left: -9999px;
+}
+
+.bold-text {
+  font-weight: bold; 
+}
+
+.resume-name,
+.contact-info {
+  text-align: center;
 }

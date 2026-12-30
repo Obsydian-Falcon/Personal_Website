@@ -37,6 +37,12 @@ async def get_contact(request: Request):
         request=request, name="contact.html"
     )
 
+# Resume page (holds i-frame for PDF)
+@router.get("/resume", response_class=HTMLResponse)
+async def get_resume(request: Request):
+    return templates.TemplateResponse(
+        request=request, name="resume.html"
+    )
 
 # Portfolio: a card for every project
 @router.get("/portfolio", response_class=HTMLResponse)
@@ -64,6 +70,7 @@ async def get_thank_you(request: Request):
         request=request, name="thank_you.html"
     )
 
+# Sitemap for crawlers
 @router.get("/sitemap.xml")
 async def get_sitemap(request: Request):
     return templates.TemplateResponse(

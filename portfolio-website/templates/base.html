@@ -9,8 +9,15 @@
 			content="{% block description %}Walker Dauphin II, an IT professional and software developer specializing in Linux. See my projects, from multiplayer games to web apps, and get in touch.{% endblock %}"
 		/>
 		<title>{% block title %}{% endblock %} - Walker Dauphin II</title>
-		<link href="{{ url_for('static', path='styles.css') }}" rel="stylesheet" />
-		<link href="{{ url_for('static', path='images/logo.svg') }}"
+		<link
+				rel="preload"
+				href="{{ url_for('static', path='fonts/fira-mono-latin-400-normal.woff2').path }}"
+				as="font"
+				type="font/woff2"
+				crossorigin
+		/>
+		<link rel="stylesheet" href="{{ url_for('static', path='styles.css').path }}" />
+		<link href="{{ url_for('static', path='images/logo.svg').path }}"
 		  rel="icon"
 			type="image/svg+xml"
 		/>
@@ -28,6 +35,7 @@
 				<li><a href="{{ url_for('get_index').path }}">About</a></li>
 				<li><a href="{{ url_for('get_portfolio').path }}">Portfolio</a></li>
 				<li><a href="{{ url_for('get_contact').path }}">Contact</a></li>
+				<li><a href="{{ url_for('get_resume').path }}">Resume</a></li>
 			</ul>
 		</nav>
 

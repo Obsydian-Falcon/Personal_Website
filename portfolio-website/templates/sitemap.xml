@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>{{ url_for('get_index') }}</loc>
@@ -9,6 +8,9 @@
   </url>
   <url>
     <loc>{{ url_for('get_contact') }}</loc>
+  </url>
+  <url>
+    <loc>{{ url_for('get_resume') }}</loc>
   </url>
   {% for project in projects %}
   <url>
