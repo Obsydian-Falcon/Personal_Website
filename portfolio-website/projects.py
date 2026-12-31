@@ -49,5 +49,6 @@ projects = [
       ],
       "tags": ["HTML", "CSS", "Python", "FastAPI", "Jinja2", "SQLite", "SQLModel"],
       "slug": "portfolio-website",
+      "repo": "https://github.com/Obsydian-Falcon/Personal_Website",
     },
 ]

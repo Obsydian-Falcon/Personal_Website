@@ -11,8 +11,11 @@
 <article>
 	<h3>
 		<a href="{{ url_for('get_project', project_slug=project.slug).path }}">
-			{{ project.title }}
+			{{- project.title -}}
 		</a>
+		{% if project.repo %}
+		<a href="{{ project.repo }}">[Github]</a>
+		{% endif %}
 	</h3>
 	
 	<p>{{ project.summary }}</p>
