@@ -11,6 +11,7 @@ projects = [
       ],
       "tags": [".NET", "Windows Forms", "JSON", "C#", "Visual Studio"],
       "slug": "tank-wars",
+      "repo": "https://github.com/Obsydian-Falcon/Tank-Wars/tree/main",
     },
     {
       "title": "Population Simulator",

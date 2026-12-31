@@ -13,6 +13,7 @@
 		<a href="{{ url_for('get_project', project_slug=project.slug).path }}">
 			{{- project.title -}}
 		</a>
+		{# If the portfolio has a repo dictionary value, display it #}
 		{% if project.repo %}
 		<a href="{{ project.repo }}">[Github]</a>
 		{% endif %}
