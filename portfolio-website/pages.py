@@ -3,7 +3,7 @@
 from typing import Annotated
 
 # Third-party
-from fastapi import APIRouter, Form, HTTPException, Request
+from fastapi import APIRouter, Form, HTTPException, Request, BackgroundTasks
 from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 from pydantic import EmailStr, StringConstraints
@@ -11,6 +11,7 @@ from pydantic import EmailStr, StringConstraints
 # Local
 from projects import projects
 from database import Message, SessionDep
+from notify import send_contact_notification
 
 
 # ===== SETUP =====
@@ -103,6 +104,7 @@ async def handle_contact(
         StringConstraints(strip_whitespace=True, min_length=1, max_length=2500),
     ],
     session: SessionDep,
+    background_tasks: BackgroundTasks,
     user_website: Annotated[str, Form()] = "",  # Honeypot: humans leave it empty
 ):
     # A bot filled in the honeypot: give it the normal redirect, do nothing else
@@ -114,5 +116,10 @@ async def handle_contact(
     session.add(new_message)
     session.commit()
     
+    # Add a background task to send the message notification
+    background_tasks.add_task(
+        send_contact_notification, user_name, str(user_email), user_message
+    )
+
     # Redirect to the thank you page
     return RedirectResponse(request.url_for("get_thank_you"), status_code=303)
